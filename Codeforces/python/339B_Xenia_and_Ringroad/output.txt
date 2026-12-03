@@ -1,0 +1,11 @@
+--- Run 1 ---
+res 2   cur 3
+res 5   cur 2
+res 6   cur 3
+6
+
+--- Run 2 ---
+res 1   cur 2
+res 2   cur 3
+2
+
