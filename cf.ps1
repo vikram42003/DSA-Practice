@@ -58,6 +58,10 @@ input = sys.stdin.readline
 write = sys.stdout.write
 
 
+def read_ints():
+    return map(int, input().strip().split())
+
+
 "@
 
 # ---------------- OLD TEMPLATE (kept for reference) ----------------
