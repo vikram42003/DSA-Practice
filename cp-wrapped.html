@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CP Wrapped — DSA-Practice</title>
+<style>
+  :root {
+    --bg: #0d0f14;
+    --bg-elev: #151922;
+    --bg-elev2: #1c2230;
+    --border: #262e40;
+    --text: #e9edf5;
+    --muted: #93a0b8;
+    --accent: #34d399;
+    --accent-2: #38bdf8;
+    --accent-3: #a78bfa;
+    --accent-4: #fbbf24;
+    --accent-5: #fb7185;
+    --radius: 12px;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding: 24px 16px 64px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    padding: 24px 28px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+  }
+
+  .title-block .eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .title-block h1 {
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .title-block .sub {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 8px;
+  }
+
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .badge {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-elev2);
+    color: var(--text);
+  }
+  .badge.green { border-color: rgba(52,211,153,.35); color: var(--accent); background: rgba(52,211,153,.08); }
+  .badge.blue { border-color: rgba(56,189,248,.35); color: var(--accent-2); background: rgba(56,189,248,.08); }
+  .badge.violet { border-color: rgba(167,139,250,.35); color: var(--accent-3); background: rgba(167,139,250,.08); }
+  .badge.amber { border-color: rgba(251,191,36,.35); color: var(--accent-4); background: rgba(251,191,36,.08); }
+
+  .tabs {
+    display: flex;
+    gap: 6px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 4px;
+    border-radius: 10px;
+  }
+
+  .tab-btn {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+  .tab-btn:hover { color: var(--text); background: var(--bg-elev2); }
+  .tab-btn.active {
+    background: var(--accent);
+    color: #0b1110;
+  }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .kpi {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+  }
+  .kpi .label {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+  }
+  .kpi .value {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 6px 0 4px;
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi .note {
+    font-size: 12px;
+    color: var(--muted);
+    font-family: var(--mono);
+  }
+  .c-green { color: var(--accent); }
+  .c-blue { color: var(--accent-2); }
+  .c-violet { color: var(--accent-3); }
+  .c-amber { color: var(--accent-4); }
+  .c-rose { color: var(--accent-5); }
+
+  /* Sections / Grid */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  @media (max-width: 820px) {
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    margin-bottom: 16px;
+  }
+  .grid-2 .card { margin-bottom: 0; }
+
+  .card h2 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .card h2 span.hint {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    font-family: var(--mono);
+  }
+  .card .desc {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  /* Horizontal bar lists */
+  .bar-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .bar-row {
+    display: grid;
+    grid-template-columns: 145px 1fr 78px;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+  }
+  .bar-row .name {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--text);
+    font-weight: 500;
+  }
+  .bar-track {
+    height: 10px;
+    background: var(--bg-elev2);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--accent);
+  }
+  .bar-row .val {
+    text-align: right;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Vertical bar charts (Months / Hours / DOW) */
+  .vchart {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    height: 170px;
+    padding-top: 22px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .vcol {
+    flex: 1 1 0;
+    min-width: 24px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 6px;
+  }
+  .vbar-wrap {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+  }
+  .vnum {
+    font-size: 10px;
+    font-family: var(--mono);
+    color: var(--muted);
+    margin-bottom: 3px;
+    line-height: 1;
+  }
+  .vbar {
+    width: 100%;
+    max-width: 34px;
+    border-radius: 5px 5px 2px 2px;
+    background: var(--accent-2);
+    min-height: 2px;
+  }
+  .vbar.peak { background: var(--accent); }
+  .vbar.zero { background: var(--bg-elev2); height: 2px !important; }
+  .vbar.stack {
+    display: flex;
+    flex-direction: column-reverse;
+    overflow: hidden;
+    background: transparent;
+  }
+  .vlabel {
+    font-size: 10px;
+    font-family: var(--mono);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+
+  /* Heatmap */
+  .heatmap-scroll {
+    overflow-x: auto;
+    padding-bottom: 6px;
+  }
+  .heatmap {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(7, 12px);
+    gap: 3px;
+    width: max-content;
+  }
+  .hm-cell {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    background: var(--bg-elev2);
+  }
+  .hm-0 { background: #2a3140; border: 1px solid #363f52; }
+  .hm-1 { background: #124e3d; }
+  .hm-2 { background: #17785c; }
+  .hm-3 { background: #22a77d; }
+  .hm-4 { background: #34d399; }
+  .hm-pad { background: transparent; }
+
+  /* Split bar */
+  .split-bar {
+    display: flex;
+    height: 14px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--bg-elev2);
+    margin: 10px 0 8px;
+  }
+  .split-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-family: var(--mono);
+    color: var(--muted);
+  }
+
+  /* Tables / Records */
+  .record-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .record-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding: 9px 12px;
+    background: var(--bg-elev2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+  }
+  .record-item .rk { color: var(--muted); font-size: 12px; flex-shrink: 0; }
+  .record-item .rv {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text);
+    text-align: right;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Milestones */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ms {
+    display: grid;
+    grid-template-columns: 64px 92px 1fr;
+    gap: 10px;
+    align-items: baseline;
+    font-size: 13px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--bg-elev2);
+    border: 1px solid var(--border);
+  }
+  .ms .ms-num {
+    font-family: var(--mono);
+    font-weight: 700;
+    color: var(--accent);
+    font-size: 12px;
+  }
+  .ms .ms-date {
+    font-family: var(--mono);
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .ms .ms-subj {
+    color: var(--text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Fun Facts */
+  .facts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+  }
+  .fact {
+    background: var(--bg-elev2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .fact strong { color: var(--text); }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 28px;
+    font-family: var(--mono);
+  }
+
+  /* CF Pills */
+  .cf-pills {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+  .cf-pill {
+    flex: 1 1 120px;
+    background: var(--bg-elev2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .cf-pill .letter {
+    font-family: var(--mono);
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--accent-4);
+  }
+  .cf-pill .cnt {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 16px 0;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="title-block">
+      <div class="eyebrow">Competitive Programming Wrapped</div>
+      <h1 id="pageTitle">DSA-Practice Wrapped</h1>
+      <div class="sub" id="dateSub"></div>
+      <div class="badges" id="badges"></div>
+    </div>
+    <div class="tabs" id="tabs">
+      <button class="tab-btn active" data-scope="all">All Time</button>
+      <button class="tab-btn" data-scope="2026">2026</button>
+      <button class="tab-btn" data-scope="2025">2025</button>
+      <button class="tab-btn" data-scope="2024">2024</button>
+    </div>
+  </header>
+
+  <section class="kpi-grid" id="kpis"></section>
+
+  <div class="card">
+    <h2>Monthly Commit Rhythm <span class="hint" id="monthPeakHint"></span></h2>
+    <div class="desc">Commits pushed each month (green bar marks your peak month).</div>
+    <div class="vchart" id="monthChart"></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h2>Platforms <span class="hint">commits touching folder</span></h2>
+      <div class="desc">Where your problems came from.</div>
+      <div class="bar-list" id="platBars"></div>
+    </div>
+    <div class="card">
+      <h2>Languages <span class="hint">commits touching code</span></h2>
+      <div class="desc">Your primary weapon of choice.</div>
+      <div class="bar-list" id="langBars"></div>
+      <div class="divider"></div>
+      <h2>Codeforces Difficulty Letters <span class="hint" id="cfHint"></span></h2>
+      <div class="cf-pills" id="cfPills"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Language Era Timeline <span class="hint">stacked by month</span></h2>
+    <div class="desc">How your stack evolved over time (e.g. Java → Python → C++/Go).</div>
+    <div class="vchart" id="langEraChart"></div>
+    <div class="legend" id="langEraLegend"></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h2>Time of Day <span class="hint" id="hourPeakHint"></span></h2>
+      <div class="desc">When you actually lock in (local commit hour, 24h).</div>
+      <div class="vchart" id="hourChart"></div>
+    </div>
+    <div class="card">
+      <h2>Day of Week &amp; Schedule <span class="hint" id="dowPeakHint"></span></h2>
+      <div class="desc">Your weekly commit pattern and time-of-day buckets.</div>
+      <div class="vchart" id="dowChart" style="height: 135px;"></div>
+      <div class="split-bar" id="wkSplitBar"></div>
+      <div class="split-meta" id="wkSplitMeta"></div>
+      <div class="divider"></div>
+      <div class="bar-list" id="bucketBars"></div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h2>Top Topics &amp; Patterns <span class="hint">from commit titles &amp; paths</span></h2>
+      <div class="desc">Most frequently detected DSA themes (a commit can match multiple).</div>
+      <div class="bar-list" id="topicBars"></div>
+    </div>
+    <div class="card">
+      <h2>Records &amp; Hall of Fame <span class="hint">highlights</span></h2>
+      <div class="desc">Biggest days, streaks, and notable commits.</div>
+      <div class="record-list" id="recordsList"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Activity Heatmap <span class="hint" id="heatmapHint"></span></h2>
+    <div class="desc">Every green square is a day you pushed code (hover any square for exact date &amp; count).</div>
+    <div class="heatmap-scroll">
+      <div class="heatmap" id="heatmap"></div>
+    </div>
+    <div class="legend" style="margin-top: 10px;">
+      <span>Less</span>
+      <span class="hm-cell hm-0"></span>
+      <span class="hm-cell hm-1"></span>
+      <span class="hm-cell hm-2"></span>
+      <span class="hm-cell hm-3"></span>
+      <span class="hm-cell hm-4"></span>
+      <span>More</span>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h2>Commit Milestones <span class="hint">key checkpoints</span></h2>
+      <div class="desc">From your very first commit to your latest solve.</div>
+      <div class="timeline" id="milestones"></div>
+    </div>
+    <div class="card">
+      <h2>Top 5 Busiest Days <span class="hint">most commits in 1 day</span></h2>
+      <div class="desc">The days you went absolutely feral on DSA.</div>
+      <div class="record-list" id="topDays"></div>
+      <div class="divider"></div>
+      <h2>Fun Stats</h2>
+      <div class="facts-grid" id="funFacts" style="margin-top: 10px;"></div>
+    </div>
+  </div>
+
+  <footer id="footer"></footer>
+</div>
+
+<script>
+const DATA = {"all": {"totalCommits": 558, "solveCommits": 546, "otherCommits": 12, "firstDate": "2024-12-03", "lastDate": "2026-12-20", "spanDays": 748, "activeDays": 278, "avgPerActiveDay": 2.01, "consistencyPct": 37.2, "longestStreak": 26, "longestStreakRange": ["2025-01-02", "2025-01-27"], "currentStreak": 1, "longestBreak": 43, "longestBreakRange": ["2026-07-26", "2026-09-08"], "totalAdded": 26402, "totalDeleted": 508, "totalFilesTouched": 1026, "biggestCodeCommit": {"hash": "42ea940", "date": "2026-07-22", "subject": "set up go and a pwsh script for go solutions", "added": 4517}, "busiestDay": {"date": "2025-01-17", "count": 9}, "busiestMonth": {"month": "2025-01", "count": 89}, "busiestHour": {"hour": 23, "count": 133}, "busiestDow": {"dow": "Sat", "count": 97}, "weekend": 176, "weekday": 382, "buckets": {"Late Night (00\u201304)": 90, "Morning (05\u201311)": 58, "Afternoon (12\u201316)": 136, "Evening (17\u201320)": 68, "Prime Grind (21\u201323)": 206}, "platforms": [["Leetcode", 414], ["GFG", 60], ["Codeforces", 53], ["Misc", 23], ["Cses", 15], ["Concepts", 8], ["Coding_ninjas", 2]], "languages": [["Python", 380], ["Java", 173], ["C++", 4], ["Go", 3], ["TypeScript", 2]], "topics": [["Arrays & Hashing", 105], ["Linked List", 43], ["Sorting", 36], ["Strings", 34], ["Graphs / BFS / DFS", 33], ["Binary Search", 27], ["Heap / Priority Queue", 26], ["Backtracking", 26], ["Trees & BST", 24], ["Two Pointers", 22], ["Sliding Window", 19], ["Stack / Queue", 18]], "cfLetters": [["A", 35], ["B", 15]], "months": [["2024-12", 41], ["2025-01", 89], ["2025-02", 34], ["2025-03", 14], ["2025-04", 12], ["2025-05", 22], ["2025-06", 32], ["2025-07", 74], ["2025-08", 22], ["2025-09", 14], ["2025-10", 7], ["2025-11", 29], ["2025-12", 17], ["2026-01", 23], ["2026-02", 28], ["2026-03", 8], ["2026-04", 5], ["2026-05", 6], ["2026-06", 22], ["2026-07", 2], ["2026-09", 5], ["2026-10", 1], ["2026-11", 29], ["2026-12", 22]], "monthLang": {"2024-12": {"Java": 38}, "2025-01": {"Java": 83, "Python": 6}, "2025-02": {"Java": 33, "TypeScript": 1}, "2025-03": {"Java": 14}, "2025-04": {"Python": 11, "Java": 1, "TypeScript": 1}, "2025-05": {"Python": 22}, "2025-06": {"Python": 28, "Java": 4}, "2025-07": {"Python": 74}, "2025-08": {"Python": 22}, "2025-09": {"Python": 14}, "2025-10": {"Python": 7}, "2025-11": {"Python": 28}, "2025-12": {"Python": 17}, "2026-01": {"Python": 23}, "2026-02": {"Python": 28}, "2026-03": {"Python": 8}, "2026-04": {"Python": 5}, "2026-05": {"Python": 6}, "2026-06": {"Python": 22}, "2026-07": {"Go": 2, "Python": 2}, "2026-09": {"Go": 1, "Python": 5, "C++": 3}, "2026-10": {"C++": 1, "Python": 1}, "2026-11": {"Python": 29}, "2026-12": {"Python": 22}}, "monthPlat": {"2024-12": {"GFG": 25, "Leetcode": 14}, "2025-01": {"Leetcode": 49, "Misc": 11, "GFG": 32, "Coding_ninjas": 2}, "2025-02": {"GFG": 3, "Leetcode": 30, "Misc": 1, "Concepts": 1}, "2025-03": {"Leetcode": 14}, "2025-04": {"Leetcode": 11}, "2025-05": {"Leetcode": 22}, "2025-06": {"Leetcode": 29, "Concepts": 3, "Misc": 1}, "2025-07": {"Misc": 4, "Leetcode": 72, "Concepts": 2}, "2025-08": {"Concepts": 2, "Leetcode": 20}, "2025-09": {"Leetcode": 14}, "2025-10": {"Leetcode": 7}, "2025-11": {"Leetcode": 28}, "2025-12": {"Leetcode": 17}, "2026-01": {"Leetcode": 23}, "2026-02": {"Leetcode": 24, "Cses": 4}, "2026-03": {"Cses": 6, "Leetcode": 2}, "2026-04": {"Cses": 3, "Leetcode": 3}, "2026-05": {"Leetcode": 6}, "2026-06": {"Leetcode": 22}, "2026-07": {"Misc": 1, "Leetcode": 2}, "2026-09": {"Codeforces": 1, "Misc": 3, "Leetcode": 5}, "2026-10": {"Codeforces": 1, "Misc": 1, "Cses": 1}, "2026-11": {"Codeforces": 29, "Cses": 1, "Misc": 1}, "2026-12": {"Codeforces": 22}}, "dows": [["Mon", 74], ["Tue", 62], ["Wed", 70], ["Thu", 83], ["Fri", 93], ["Sat", 97], ["Sun", 79]], "hours": [[0, 52], [1, 31], [2, 5], [3, 2], [4, 0], [5, 0], [6, 0], [7, 0], [8, 1], [9, 4], [10, 12], [11, 41], [12, 45], [13, 29], [14, 21], [15, 31], [16, 10], [17, 13], [18, 16], [19, 22], [20, 17], [21, 16], [22, 57], [23, 133]], "topDays": [{"date": "2025-01-17", "count": 9}, {"date": "2024-12-06", "count": 7}, {"date": "2025-01-26", "count": 7}, {"date": "2025-07-05", "count": 7}, {"date": "2025-07-18", "count": 7}], "milestones": [{"num": 1, "date": "2024-12-03", "subject": "Initial commit", "hash": "57638d9"}, {"num": 50, "date": "2025-01-04", "subject": "Solve Number of Occurence problem", "hash": "dde31d3"}, {"num": 100, "date": "2025-01-21", "subject": "Solve Leetcode/ - 8. String to Integer (atoi)", "hash": "dd90557"}, {"num": 200, "date": "2025-05-23", "subject": "Solve Leetcode - 1974. Minimum Time to Type Word Using Special Typewriter", "hash": "0b8eb83"}, {"num": 300, "date": "2025-07-23", "subject": "Solve Leetcode - 23. Merge k Sorted Lists - Store and sort approach", "hash": "cd06fc1"}, {"num": 400, "date": "2025-12-30", "subject": "Solve Leetcode - 322. Coin Change - DP (Top Down and Memo)", "hash": "2e400b1"}, {"num": 500, "date": "2026-07-22", "subject": "set up go and a pwsh script for go solutions", "hash": "42ea940"}, {"num": 558, "date": "2026-12-20", "subject": "Solve Codeforces - 189A Cut Ribbon", "hash": "5d8576e"}], "heatmap": {"2024-12-03": 2, "2024-12-04": 1, "2024-12-05": 1, "2024-12-06": 7, "2024-12-07": 4, "2024-12-08": 4, "2024-12-09": 1, "2024-12-10": 1, "2024-12-11": 1, "2024-12-12": 1, "2024-12-17": 1, "2024-12-18": 1, "2024-12-20": 1, "2024-12-21": 1, "2024-12-23": 1, "2024-12-24": 1, "2024-12-25": 2, "2024-12-26": 2, "2024-12-27": 3, "2024-12-28": 1, "2024-12-29": 1, "2024-12-30": 3, "2025-01-02": 4, "2025-01-03": 1, "2025-01-04": 4, "2025-01-05": 3, "2025-01-06": 3, "2025-01-07": 1, "2025-01-08": 4, "2025-01-09": 1, "2025-01-10": 4, "2025-01-11": 1, "2025-01-12": 4, "2025-01-13": 1, "2025-01-14": 3, "2025-01-15": 2, "2025-01-16": 5, "2025-01-17": 9, "2025-01-18": 5, "2025-01-19": 1, "2025-01-20": 3, "2025-01-21": 2, "2025-01-22": 3, "2025-01-23": 2, "2025-01-24": 3, "2025-01-25": 2, "2025-01-26": 7, "2025-01-27": 4, "2025-01-29": 1, "2025-01-30": 1, "2025-01-31": 5, "2025-02-01": 1, "2025-02-02": 1, "2025-02-03": 1, "2025-02-04": 3, "2025-02-05": 1, "2025-02-06": 1, "2025-02-07": 5, "2025-02-08": 3, "2025-02-10": 2, "2025-02-12": 1, "2025-02-13": 1, "2025-02-14": 1, "2025-02-15": 1, "2025-02-17": 1, "2025-02-20": 1, "2025-02-21": 2, "2025-02-22": 1, "2025-02-23": 1, "2025-02-24": 1, "2025-02-25": 2, "2025-02-26": 1, "2025-02-27": 1, "2025-02-28": 1, "2025-03-01": 2, "2025-03-02": 1, "2025-03-03": 2, "2025-03-04": 1, "2025-03-13": 1, "2025-03-14": 1, "2025-03-15": 2, "2025-03-16": 1, "2025-03-17": 1, "2025-03-24": 1, "2025-03-28": 1, "2025-04-17": 6, "2025-04-19": 2, "2025-04-21": 1, "2025-04-23": 1, "2025-04-24": 2, "2025-05-01": 3, "2025-05-03": 2, "2025-05-10": 1, "2025-05-11": 1, "2025-05-12": 2, "2025-05-13": 2, "2025-05-15": 1, "2025-05-17": 1, "2025-05-18": 1, "2025-05-20": 1, "2025-05-23": 1, "2025-05-25": 1, "2025-05-26": 2, "2025-05-28": 1, "2025-05-29": 1, "2025-05-30": 1, "2025-06-02": 3, "2025-06-04": 1, "2025-06-06": 1, "2025-06-07": 2, "2025-06-09": 1, "2025-06-10": 4, "2025-06-11": 2, "2025-06-12": 1, "2025-06-14": 3, "2025-06-15": 1, "2025-06-16": 1, "2025-06-19": 1, "2025-06-21": 1, "2025-06-22": 2, "2025-06-23": 1, "2025-06-24": 1, "2025-06-25": 1, "2025-06-26": 1, "2025-06-27": 1, "2025-06-28": 1, "2025-06-29": 1, "2025-06-30": 1, "2025-07-01": 1, "2025-07-02": 1, "2025-07-03": 1, "2025-07-04": 3, "2025-07-05": 7, "2025-07-06": 1, "2025-07-07": 5, "2025-07-08": 1, "2025-07-09": 2, "2025-07-10": 1, "2025-07-11": 2, "2025-07-12": 2, "2025-07-13": 3, "2025-07-14": 3, "2025-07-16": 6, "2025-07-17": 6, "2025-07-18": 7, "2025-07-19": 6, "2025-07-21": 1, "2025-07-22": 2, "2025-07-23": 3, "2025-07-24": 1, "2025-07-25": 7, "2025-07-27": 2, "2025-08-01": 3, "2025-08-02": 5, "2025-08-03": 2, "2025-08-04": 1, "2025-08-09": 1, "2025-08-10": 2, "2025-08-13": 2, "2025-08-16": 3, "2025-08-17": 1, "2025-08-18": 2, "2025-09-10": 1, "2025-09-11": 1, "2025-09-13": 1, "2025-09-14": 1, "2025-09-16": 1, "2025-09-24": 1, "2025-09-26": 3, "2025-09-27": 1, "2025-09-28": 1, "2025-09-29": 1, "2025-09-30": 2, "2025-10-03": 1, "2025-10-04": 2, "2025-10-07": 1, "2025-10-08": 1, "2025-10-09": 1, "2025-10-27": 1, "2025-11-02": 3, "2025-11-03": 4, "2025-11-04": 3, "2025-11-08": 1, "2025-11-12": 3, "2025-11-17": 3, "2025-11-18": 1, "2025-11-27": 3, "2025-11-28": 2, "2025-11-29": 3, "2025-11-30": 3, "2025-12-01": 2, "2025-12-02": 1, "2025-12-03": 1, "2025-12-10": 2, "2025-12-11": 1, "2025-12-12": 1, "2025-12-15": 1, "2025-12-16": 1, "2025-12-17": 1, "2025-12-22": 2, "2025-12-28": 1, "2025-12-30": 3, "2026-01-01": 3, "2026-01-02": 1, "2026-01-04": 1, "2026-01-05": 3, "2026-01-06": 2, "2026-01-08": 2, "2026-01-10": 1, "2026-01-11": 2, "2026-01-13": 1, "2026-01-14": 3, "2026-01-16": 1, "2026-01-18": 1, "2026-01-19": 1, "2026-01-30": 1, "2026-02-01": 1, "2026-02-02": 2, "2026-02-03": 2, "2026-02-04": 3, "2026-02-07": 6, "2026-02-08": 1, "2026-02-10": 1, "2026-02-12": 2, "2026-02-13": 1, "2026-02-14": 1, "2026-02-17": 1, "2026-02-18": 1, "2026-02-21": 2, "2026-02-23": 1, "2026-02-28": 3, "2026-03-13": 2, "2026-03-15": 2, "2026-03-17": 2, "2026-03-18": 1, "2026-03-24": 1, "2026-04-03": 1, "2026-04-07": 3, "2026-04-14": 1, "2026-05-01": 1, "2026-05-05": 1, "2026-05-06": 1, "2026-05-19": 1, "2026-05-21": 2, "2026-06-03": 5, "2026-06-04": 1, "2026-06-07": 3, "2026-06-08": 1, "2026-06-11": 3, "2026-06-12": 3, "2026-06-13": 1, "2026-06-14": 4, "2026-06-20": 1, "2026-07-22": 1, "2026-07-26": 1, "2026-09-08": 2, "2026-09-14": 1, "2026-09-16": 1, "2026-09-17": 1, "2026-10-31": 1, "2026-11-04": 1, "2026-11-11": 2, "2026-11-12": 6, "2026-11-14": 5, "2026-11-15": 3, "2026-11-18": 1, "2026-11-19": 4, "2026-11-20": 3, "2026-11-24": 2, "2026-11-25": 2, "2026-12-03": 4, "2026-12-04": 2, "2026-12-06": 6, "2026-12-07": 2, "2026-12-10": 2, "2026-12-12": 3, "2026-12-13": 2, "2026-12-20": 1}}, "2026": {"totalCommits": 151, "solveCommits": 151, "otherCommits": 0, "firstDate": "2026-01-01", "lastDate": "2026-12-20", "spanDays": 354, "activeDays": 76, "avgPerActiveDay": 1.99, "consistencyPct": 21.5, "longestStreak": 4, "longestStreakRange": ["2026-02-01", "2026-02-04"], "currentStreak": 1, "longestBreak": 43, "longestBreakRange": ["2026-07-26", "2026-09-08"], "totalAdded": 12018, "totalDeleted": 132, "totalFilesTouched": 376, "biggestCodeCommit": {"hash": "42ea940", "date": "2026-07-22", "subject": "set up go and a pwsh script for go solutions", "added": 4517}, "busiestDay": {"date": "2026-02-07", "count": 6}, "busiestMonth": {"month": "2026-11", "count": 29}, "busiestHour": {"hour": 12, "count": 24}, "busiestDow": {"dow": "Thu", "count": 30}, "weekend": 52, "weekday": 99, "buckets": {"Late Night (00\u201304)": 28, "Morning (05\u201311)": 20, "Afternoon (12\u201316)": 55, "Evening (17\u201320)": 18, "Prime Grind (21\u201323)": 30}, "platforms": [["Leetcode", 87], ["Codeforces", 53], ["Cses", 15], ["Misc", 6]], "languages": [["Python", 151], ["C++", 4], ["Go", 3]], "topics": [["Arrays & Hashing", 16], ["Math / Number Theory", 11], ["Dynamic Programming", 7], ["Strings", 6], ["Binary Search", 5], ["Greedy", 5], ["Two Pointers", 5], ["Linked List", 5], ["Backtracking", 4], ["Heap / Priority Queue", 3], ["Sliding Window", 3], ["Stack / Queue", 3]], "cfLetters": [["A", 35], ["B", 15]], "months": [["2026-01", 23], ["2026-02", 28], ["2026-03", 8], ["2026-04", 5], ["2026-05", 6], ["2026-06", 22], ["2026-07", 2], ["2026-09", 5], ["2026-10", 1], ["2026-11", 29], ["2026-12", 22]], "monthLang": {"2026-01": {"Python": 23}, "2026-02": {"Python": 28}, "2026-03": {"Python": 8}, "2026-04": {"Python": 5}, "2026-05": {"Python": 6}, "2026-06": {"Python": 22}, "2026-07": {"Go": 2, "Python": 2}, "2026-09": {"Go": 1, "Python": 5, "C++": 3}, "2026-10": {"C++": 1, "Python": 1}, "2026-11": {"Python": 29}, "2026-12": {"Python": 22}}, "monthPlat": {"2026-01": {"Leetcode": 23}, "2026-02": {"Leetcode": 24, "Cses": 4}, "2026-03": {"Cses": 6, "Leetcode": 2}, "2026-04": {"Cses": 3, "Leetcode": 3}, "2026-05": {"Leetcode": 6}, "2026-06": {"Leetcode": 22}, "2026-07": {"Misc": 1, "Leetcode": 2}, "2026-09": {"Codeforces": 1, "Misc": 3, "Leetcode": 5}, "2026-10": {"Codeforces": 1, "Misc": 1, "Cses": 1}, "2026-11": {"Codeforces": 29, "Cses": 1, "Misc": 1}, "2026-12": {"Codeforces": 22}}, "dows": [["Mon", 11], ["Tue", 20], ["Wed", 22], ["Thu", 30], ["Fri", 16], ["Sat", 24], ["Sun", 28]], "hours": [[0, 12], [1, 15], [2, 1], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 3], [10, 5], [11, 12], [12, 24], [13, 10], [14, 4], [15, 12], [16, 5], [17, 2], [18, 7], [19, 4], [20, 5], [21, 3], [22, 8], [23, 19]], "topDays": [{"date": "2026-02-07", "count": 6}, {"date": "2026-11-12", "count": 6}, {"date": "2026-12-06", "count": 6}, {"date": "2026-06-03", "count": 5}, {"date": "2026-11-14", "count": 5}], "milestones": [{"num": 1, "date": "2026-01-01", "subject": "Solve Leetcode - 139. Word Break - DP (Bottom Up Tabs)", "hash": "a433560"}, {"num": 50, "date": "2026-02-28", "subject": "Solve Cses - 1094. Increasing Array", "hash": "3b3c4c9"}, {"num": 100, "date": "2026-10-31", "subject": "fix codeforces scripts, Solve Codeforces - 102951A - Maximum Distance", "hash": "b64c861"}, {"num": 151, "date": "2026-12-20", "subject": "Solve Codeforces - 189A Cut Ribbon", "hash": "5d8576e"}], "heatmap": {"2026-01-01": 3, "2026-01-02": 1, "2026-01-04": 1, "2026-01-05": 3, "2026-01-06": 2, "2026-01-08": 2, "2026-01-10": 1, "2026-01-11": 2, "2026-01-13": 1, "2026-01-14": 3, "2026-01-16": 1, "2026-01-18": 1, "2026-01-19": 1, "2026-01-30": 1, "2026-02-01": 1, "2026-02-02": 2, "2026-02-03": 2, "2026-02-04": 3, "2026-02-07": 6, "2026-02-08": 1, "2026-02-10": 1, "2026-02-12": 2, "2026-02-13": 1, "2026-02-14": 1, "2026-02-17": 1, "2026-02-18": 1, "2026-02-21": 2, "2026-02-23": 1, "2026-02-28": 3, "2026-03-13": 2, "2026-03-15": 2, "2026-03-17": 2, "2026-03-18": 1, "2026-03-24": 1, "2026-04-03": 1, "2026-04-07": 3, "2026-04-14": 1, "2026-05-01": 1, "2026-05-05": 1, "2026-05-06": 1, "2026-05-19": 1, "2026-05-21": 2, "2026-06-03": 5, "2026-06-04": 1, "2026-06-07": 3, "2026-06-08": 1, "2026-06-11": 3, "2026-06-12": 3, "2026-06-13": 1, "2026-06-14": 4, "2026-06-20": 1, "2026-07-22": 1, "2026-07-26": 1, "2026-09-08": 2, "2026-09-14": 1, "2026-09-16": 1, "2026-09-17": 1, "2026-10-31": 1, "2026-11-04": 1, "2026-11-11": 2, "2026-11-12": 6, "2026-11-14": 5, "2026-11-15": 3, "2026-11-18": 1, "2026-11-19": 4, "2026-11-20": 3, "2026-11-24": 2, "2026-11-25": 2, "2026-12-03": 4, "2026-12-04": 2, "2026-12-06": 6, "2026-12-07": 2, "2026-12-10": 2, "2026-12-12": 3, "2026-12-13": 2, "2026-12-20": 1}}, "2025": {"totalCommits": 366, "solveCommits": 357, "otherCommits": 9, "firstDate": "2025-01-02", "lastDate": "2025-12-30", "spanDays": 363, "activeDays": 180, "avgPerActiveDay": 2.03, "consistencyPct": 49.6, "longestStreak": 26, "longestStreakRange": ["2025-01-02", "2025-01-27"], "currentStreak": 1, "longestBreak": 22, "longestBreakRange": ["2025-08-18", "2025-09-10"], "totalAdded": 13098, "totalDeleted": 353, "totalFilesTouched": 590, "biggestCodeCommit": {"hash": "1ae5bea", "date": "2025-06-23", "subject": "Solve Leetcode - 918. Maximum Sum Circular Subarray", "added": 176}, "busiestDay": {"date": "2025-01-17", "count": 9}, "busiestMonth": {"month": "2025-01", "count": 89}, "busiestHour": {"hour": 23, "count": 104}, "busiestDow": {"dow": "Sat", "count": 67}, "weekend": 113, "weekday": 253, "buckets": {"Late Night (00\u201304)": 61, "Morning (05\u201311)": 33, "Afternoon (12\u201316)": 70, "Evening (17\u201320)": 48, "Prime Grind (21\u201323)": 154}, "platforms": [["Leetcode", 313], ["GFG", 35], ["Misc", 17], ["Concepts", 8], ["Coding_ninjas", 2]], "languages": [["Python", 229], ["Java", 135], ["TypeScript", 2]], "topics": [["Arrays & Hashing", 78], ["Linked List", 38], ["Sorting", 36], ["Graphs / BFS / DFS", 32], ["Strings", 28], ["Trees & BST", 24], ["Backtracking", 22], ["Heap / Priority Queue", 21], ["Binary Search", 17], ["Two Pointers", 17], ["Sliding Window", 16], ["Stack / Queue", 15]], "cfLetters": [], "months": [["2025-01", 89], ["2025-02", 34], ["2025-03", 14], ["2025-04", 12], ["2025-05", 22], ["2025-06", 32], ["2025-07", 74], ["2025-08", 22], ["2025-09", 14], ["2025-10", 7], ["2025-11", 29], ["2025-12", 17]], "monthLang": {"2025-01": {"Java": 83, "Python": 6}, "2025-02": {"Java": 33, "TypeScript": 1}, "2025-03": {"Java": 14}, "2025-04": {"Python": 11, "Java": 1, "TypeScript": 1}, "2025-05": {"Python": 22}, "2025-06": {"Python": 28, "Java": 4}, "2025-07": {"Python": 74}, "2025-08": {"Python": 22}, "2025-09": {"Python": 14}, "2025-10": {"Python": 7}, "2025-11": {"Python": 28}, "2025-12": {"Python": 17}}, "monthPlat": {"2025-01": {"Leetcode": 49, "Misc": 11, "GFG": 32, "Coding_ninjas": 2}, "2025-02": {"GFG": 3, "Leetcode": 30, "Misc": 1, "Concepts": 1}, "2025-03": {"Leetcode": 14}, "2025-04": {"Leetcode": 11}, "2025-05": {"Leetcode": 22}, "2025-06": {"Leetcode": 29, "Concepts": 3, "Misc": 1}, "2025-07": {"Misc": 4, "Leetcode": 72, "Concepts": 2}, "2025-08": {"Concepts": 2, "Leetcode": 20}, "2025-09": {"Leetcode": 14}, "2025-10": {"Leetcode": 7}, "2025-11": {"Leetcode": 28}, "2025-12": {"Leetcode": 17}}, "dows": [["Mon", 58], ["Tue", 37], ["Wed", 43], ["Thu", 49], ["Fri", 66], ["Sat", 67], ["Sun", 46]], "hours": [[0, 39], [1, 16], [2, 4], [3, 2], [4, 0], [5, 0], [6, 0], [7, 0], [8, 1], [9, 1], [10, 6], [11, 25], [12, 20], [13, 14], [14, 16], [15, 15], [16, 5], [17, 10], [18, 9], [19, 18], [20, 11], [21, 12], [22, 38], [23, 104]], "topDays": [{"date": "2025-01-17", "count": 9}, {"date": "2025-01-26", "count": 7}, {"date": "2025-07-05", "count": 7}, {"date": "2025-07-18", "count": 7}, {"date": "2025-07-25", "count": 7}], "milestones": [{"num": 1, "date": "2025-01-02", "subject": "Solve Leetcode/ - 888. Fair Candy Swap", "hash": "53edb22"}, {"num": 50, "date": "2025-01-17", "subject": "Solve GFG/ - Insertion Sort", "hash": "335c07e"}, {"num": 100, "date": "2025-02-10", "subject": "Solve Leetcode/ - 2095. Delete the Middle Node of a Linked List", "hash": "49b4cfb"}, {"num": 200, "date": "2025-07-03", "subject": "Solve Leetcode - 239. Sliding Window Maximum", "hash": "4b93dfa"}, {"num": 300, "date": "2025-09-26", "subject": "Solve Leetcode - 295. Find Median from Data Stream - Naive Append & Sort Approach", "hash": "73cc68b"}, {"num": 366, "date": "2025-01-25", "subject": "Solve Leetcode - 763. Partition Labels", "hash": "14252a5"}], "heatmap": {"2025-01-02": 4, "2025-01-03": 1, "2025-01-04": 4, "2025-01-05": 3, "2025-01-06": 3, "2025-01-07": 1, "2025-01-08": 4, "2025-01-09": 1, "2025-01-10": 4, "2025-01-11": 1, "2025-01-12": 4, "2025-01-13": 1, "2025-01-14": 3, "2025-01-15": 2, "2025-01-16": 5, "2025-01-17": 9, "2025-01-18": 5, "2025-01-19": 1, "2025-01-20": 3, "2025-01-21": 2, "2025-01-22": 3, "2025-01-23": 2, "2025-01-24": 3, "2025-01-25": 2, "2025-01-26": 7, "2025-01-27": 4, "2025-01-29": 1, "2025-01-30": 1, "2025-01-31": 5, "2025-02-01": 1, "2025-02-02": 1, "2025-02-03": 1, "2025-02-04": 3, "2025-02-05": 1, "2025-02-06": 1, "2025-02-07": 5, "2025-02-08": 3, "2025-02-10": 2, "2025-02-12": 1, "2025-02-13": 1, "2025-02-14": 1, "2025-02-15": 1, "2025-02-17": 1, "2025-02-20": 1, "2025-02-21": 2, "2025-02-22": 1, "2025-02-23": 1, "2025-02-24": 1, "2025-02-25": 2, "2025-02-26": 1, "2025-02-27": 1, "2025-02-28": 1, "2025-03-01": 2, "2025-03-02": 1, "2025-03-03": 2, "2025-03-04": 1, "2025-03-13": 1, "2025-03-14": 1, "2025-03-15": 2, "2025-03-16": 1, "2025-03-17": 1, "2025-03-24": 1, "2025-03-28": 1, "2025-04-17": 6, "2025-04-19": 2, "2025-04-21": 1, "2025-04-23": 1, "2025-04-24": 2, "2025-05-01": 3, "2025-05-03": 2, "2025-05-10": 1, "2025-05-11": 1, "2025-05-12": 2, "2025-05-13": 2, "2025-05-15": 1, "2025-05-17": 1, "2025-05-18": 1, "2025-05-20": 1, "2025-05-23": 1, "2025-05-25": 1, "2025-05-26": 2, "2025-05-28": 1, "2025-05-29": 1, "2025-05-30": 1, "2025-06-02": 3, "2025-06-04": 1, "2025-06-06": 1, "2025-06-07": 2, "2025-06-09": 1, "2025-06-10": 4, "2025-06-11": 2, "2025-06-12": 1, "2025-06-14": 3, "2025-06-15": 1, "2025-06-16": 1, "2025-06-19": 1, "2025-06-21": 1, "2025-06-22": 2, "2025-06-23": 1, "2025-06-24": 1, "2025-06-25": 1, "2025-06-26": 1, "2025-06-27": 1, "2025-06-28": 1, "2025-06-29": 1, "2025-06-30": 1, "2025-07-01": 1, "2025-07-02": 1, "2025-07-03": 1, "2025-07-04": 3, "2025-07-05": 7, "2025-07-06": 1, "2025-07-07": 5, "2025-07-08": 1, "2025-07-09": 2, "2025-07-10": 1, "2025-07-11": 2, "2025-07-12": 2, "2025-07-13": 3, "2025-07-14": 3, "2025-07-16": 6, "2025-07-17": 6, "2025-07-18": 7, "2025-07-19": 6, "2025-07-21": 1, "2025-07-22": 2, "2025-07-23": 3, "2025-07-24": 1, "2025-07-25": 7, "2025-07-27": 2, "2025-08-01": 3, "2025-08-02": 5, "2025-08-03": 2, "2025-08-04": 1, "2025-08-09": 1, "2025-08-10": 2, "2025-08-13": 2, "2025-08-16": 3, "2025-08-17": 1, "2025-08-18": 2, "2025-09-10": 1, "2025-09-11": 1, "2025-09-13": 1, "2025-09-14": 1, "2025-09-16": 1, "2025-09-24": 1, "2025-09-26": 3, "2025-09-27": 1, "2025-09-28": 1, "2025-09-29": 1, "2025-09-30": 2, "2025-10-03": 1, "2025-10-04": 2, "2025-10-07": 1, "2025-10-08": 1, "2025-10-09": 1, "2025-10-27": 1, "2025-11-02": 3, "2025-11-03": 4, "2025-11-04": 3, "2025-11-08": 1, "2025-11-12": 3, "2025-11-17": 3, "2025-11-18": 1, "2025-11-27": 3, "2025-11-28": 2, "2025-11-29": 3, "2025-11-30": 3, "2025-12-01": 2, "2025-12-02": 1, "2025-12-03": 1, "2025-12-10": 2, "2025-12-11": 1, "2025-12-12": 1, "2025-12-15": 1, "2025-12-16": 1, "2025-12-17": 1, "2025-12-22": 2, "2025-12-28": 1, "2025-12-30": 3}}, "2024": {"totalCommits": 41, "solveCommits": 38, "otherCommits": 3, "firstDate": "2024-12-03", "lastDate": "2024-12-30", "spanDays": 28, "activeDays": 22, "avgPerActiveDay": 1.86, "consistencyPct": 78.6, "longestStreak": 10, "longestStreakRange": ["2024-12-03", "2024-12-12"], "currentStreak": 8, "longestBreak": 4, "longestBreakRange": ["2024-12-12", "2024-12-17"], "totalAdded": 1286, "totalDeleted": 23, "totalFilesTouched": 60, "biggestCodeCommit": {"hash": "d868f84", "date": "2024-12-21", "subject": "Solve GFG/Searching/ - Count Only Repeated - binary search approach", "added": 101}, "busiestDay": {"date": "2024-12-06", "count": 7}, "busiestMonth": {"month": "2024-12", "count": 41}, "busiestHour": {"hour": 22, "count": 11}, "busiestDow": {"dow": "Fri", "count": 11}, "weekend": 11, "weekday": 30, "buckets": {"Late Night (00\u201304)": 1, "Morning (05\u201311)": 5, "Afternoon (12\u201316)": 11, "Evening (17\u201320)": 2, "Prime Grind (21\u201323)": 22}, "platforms": [["GFG", 25], ["Leetcode", 14]], "languages": [["Java", 38]], "topics": [["Arrays & Hashing", 11], ["Binary Search", 5], ["Heap / Priority Queue", 2]], "cfLetters": [], "months": [["2024-12", 41]], "monthLang": {"2024-12": {"Java": 38}}, "monthPlat": {"2024-12": {"GFG": 25, "Leetcode": 14}}, "dows": [["Mon", 5], ["Tue", 5], ["Wed", 5], ["Thu", 4], ["Fri", 11], ["Sat", 6], ["Sun", 5]], "hours": [[0, 1], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 1], [11, 4], [12, 1], [13, 5], [14, 1], [15, 4], [16, 0], [17, 1], [18, 0], [19, 0], [20, 1], [21, 1], [22, 11], [23, 10]], "topDays": [{"date": "2024-12-06", "count": 7}, {"date": "2024-12-07", "count": 4}, {"date": "2024-12-08", "count": 4}, {"date": "2024-12-27", "count": 3}, {"date": "2024-12-30", "count": 3}], "milestones": [{"num": 1, "date": "2024-12-03", "subject": "Initial commit", "hash": "57638d9"}, {"num": 41, "date": "2024-12-30", "subject": "Solve Leetcode/ - 350. Intersection of Two Arrays II", "hash": "5fc595f"}], "heatmap": {"2024-12-03": 2, "2024-12-04": 1, "2024-12-05": 1, "2024-12-06": 7, "2024-12-07": 4, "2024-12-08": 4, "2024-12-09": 1, "2024-12-10": 1, "2024-12-11": 1, "2024-12-12": 1, "2024-12-17": 1, "2024-12-18": 1, "2024-12-20": 1, "2024-12-21": 1, "2024-12-23": 1, "2024-12-24": 1, "2024-12-25": 2, "2024-12-26": 2, "2024-12-27": 3, "2024-12-28": 1, "2024-12-29": 1, "2024-12-30": 3}}, "meta": {"author": "Vikram", "repo": "DSA-Practice", "generatedAt": "2026-12-20 20:37", "latestSolve": "Solve Codeforces - 189A Cut Ribbon", "firstSolve": "Initial commit", "typoCommits": 3, "javaToPythonCutoff": "2025-04"}};
+
+const LANG_COLORS = {
+  "Python": "#38bdf8",
+  "Java": "#fbbf24",
+  "C++": "#a78bfa",
+  "Go": "#34d399",
+  "TypeScript": "#fb7185",
+  "JavaScript": "#fde047",
+  "C": "#94a3b8",
+  "Rust": "#f97316"
+};
+
+const PLAT_COLORS = {
+  "Leetcode": "#fbbf24",
+  "GFG": "#34d399",
+  "Codeforces": "#38bdf8",
+  "Cses": "#a78bfa",
+  "Misc": "#94a3b8",
+  "Concepts": "#fb7185",
+  "Coding_ninjas": "#fb923c"
+};
+
+const TOPIC_COLORS = ["#34d399", "#38bdf8", "#a78bfa", "#fbbf24", "#fb7185"];
+
+function fmtNum(n) {
+  return n.toLocaleString("en-US");
+}
+
+function fmtHour(h) {
+  const ampm = h >= 12 ? "PM" : "AM";
+  const hr = h % 12 === 0 ? 12 : h % 12;
+  return `${hr}:00 ${ampm}`;
+}
+
+function fmtMonthShort(ym) {
+  const [y, m] = ym.split("-");
+  const names = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  return `${names[parseInt(m, 10) - 1]} '${y.slice(2)}`;
+}
+
+function esc(str) {
+  return String(str).replace(/[&<>"']/g, s => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[s]));
+}
+
+function getArchetype(s) {
+  const topLang = s.languages[0] ? s.languages[0][0] : "Coder";
+  const h = s.busiestHour.hour;
+  if (h >= 22 || h <= 2) return `Late-Night ${topLang} Grinder`;
+  if (h >= 5 && h <= 11) return `Early-Bird ${topLang} Solver`;
+  if (h >= 12 && h <= 16) return `Afternoon ${topLang} Tactician`;
+  return `Evening ${topLang} Strategist`;
+}
+
+function renderBarList(elId, items, totalDenom, colorFn) {
+  const el = document.getElementById(elId);
+  if (!items || !items.length) {
+    el.innerHTML = `<div style="color:var(--muted);font-size:13px;">No data for this period.</div>`;
+    return;
+  }
+  const maxVal = Math.max(...items.map(i => i[1]), 1);
+  el.innerHTML = items.map(([label, val], idx) => {
+    const pctW = Math.max((val / maxVal) * 100, 2);
+    const pctShare = totalDenom ? ((val / totalDenom) * 100).toFixed(1) + "%" : "";
+    const color = colorFn(label, idx);
+    return `
+      <div class="bar-row">
+        <div class="name" title="${esc(label)}">${esc(label)}</div>
+        <div class="bar-track"><div class="bar-fill" style="width:${pctW}%;background:${color}"></div></div>
+        <div class="val">${val}${pctShare ? ` <span style="opacity:.65">(${pctShare})</span>` : ""}</div>
+      </div>`;
+  }).join("");
+}
+
+function renderVChart(elId, items, peakVal, labelFn, titleFn) {
+  const el = document.getElementById(elId);
+  const maxVal = Math.max(...items.map(i => i[1]), 1);
+  el.innerHTML = items.map(([key, val]) => {
+    const pct = val > 0 ? Math.max((val / maxVal) * 100, 4) : 0;
+    const isPeak = val === peakVal && val > 0;
+    const cls = val === 0 ? "vbar zero" : isPeak ? "vbar peak" : "vbar";
+    return `
+      <div class="vcol" title="${esc(titleFn(key, val))}">
+        <div class="vbar-wrap">
+          <div class="vnum">${val > 0 ? val : ""}</div>
+          <div class="${cls}" style="height:${pct}%"></div>
+        </div>
+        <div class="vlabel">${esc(labelFn(key))}</div>
+      </div>`;
+  }).join("");
+}
+
+function toLocalISO(d) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function renderHeatmap(s, scope) {
+  const el = document.getElementById("heatmap");
+  const startYear = scope === "all" ? s.firstDate.slice(0, 4) : scope;
+  const endYear = scope === "all" ? s.lastDate.slice(0, 4) : scope;
+  const start = new Date(`${startYear}-01-01T00:00:00`);
+  const end = new Date(`${endYear}-12-31T00:00:00`);
+  const padStart = start.getDay(); // 0=Sun
+  const cells = [];
+
+  for (let i = 0; i < padStart; i++) {
+    cells.push(`<div class="hm-cell hm-pad"></div>`);
+  }
+
+  let cur = new Date(start);
+  let activeShown = 0;
+  let totalShown = 0;
+  while (cur <= end) {
+    const iso = toLocalISO(cur);
+    const n = s.heatmap[iso] || 0;
+    totalShown++;
+    if (n > 0) activeShown++;
+    let lvl = 0;
+    if (n === 0) lvl = 0;
+    else if (n === 1) lvl = 1;
+    else if (n === 2) lvl = 2;
+    else if (n <= 4) lvl = 3;
+    else lvl = 4;
+    cells.push(`<div class="hm-cell hm-${lvl}" title="${iso}: ${n} commit${n === 1 ? "" : "s"}"></div>`);
+    cur.setDate(cur.getDate() + 1);
+  }
+  el.innerHTML = cells.join("");
+  const missed = totalShown - activeShown;
+  document.getElementById("heatmapHint").textContent = `${activeShown} active / ${totalShown} days (${missed} missed)`;
+}
+
+function render(scope) {
+  const s = DATA[scope];
+  const m = DATA.meta;
+  if (!s) return;
+
+  // Title / Header
+  document.getElementById("pageTitle").textContent =
+    scope === "all" ? `${m.repo} Wrapped` : `${m.repo} Wrapped · ${scope}`;
+  document.getElementById("dateSub").textContent =
+    `${m.author} · ${s.firstDate} → ${s.lastDate} (${fmtNum(s.spanDays)} days spanned)`;
+
+  const topPlat = s.platforms[0] ? s.platforms[0][0] : "—";
+  const topLang = s.languages[0] ? s.languages[0][0] : "—";
+  const archetype = getArchetype(s);
+
+  document.getElementById("badges").innerHTML = `
+    <span class="badge green">${esc(archetype)}</span>
+    <span class="badge blue">Top Lang: ${esc(topLang)}</span>
+    <span class="badge amber">Top Platform: ${esc(topPlat)}</span>
+    <span class="badge violet">Peak Hour: ${fmtHour(s.busiestHour.hour)}</span>
+  `;
+
+  // KPIs
+  const kpis = [
+    { label: "Total Commits", value: fmtNum(s.totalCommits), note: `${s.solveCommits} solves · ${s.otherCommits} chore/docs`, cls: "c-green" },
+    { label: "Active Days", value: fmtNum(s.activeDays), note: `${s.consistencyPct}% of ${fmtNum(s.spanDays)} days`, cls: "c-blue" },
+    { label: "Longest Streak", value: `${s.longestStreak}d`, note: `${s.longestStreakRange[0]} → ${s.longestStreakRange[1]}`, cls: "c-amber" },
+    { label: "Lines Added", value: fmtNum(s.totalAdded), note: `-${fmtNum(s.totalDeleted)} deleted`, cls: "c-violet" },
+    { label: "Avg / Active Day", value: s.avgPerActiveDay, note: `max ${s.busiestDay.count} on ${s.busiestDay.date}`, cls: "c-green" },
+    { label: "Longest Break", value: `${s.longestBreak}d`, note: s.longestBreak > 0 ? `${s.longestBreakRange[0]} → ${s.longestBreakRange[1]}` : "No gaps!", cls: "c-rose" },
+    { label: "Files Touched", value: fmtNum(s.totalFilesTouched), note: `across ${fmtNum(s.totalCommits)} commits`, cls: "c-blue" },
+    { label: "Peak Hour", value: `${String(s.busiestHour.hour).padStart(2, "0")}:00`, note: `${s.busiestHour.count} commits at ${fmtHour(s.busiestHour.hour)}`, cls: "c-amber" },
+  ];
+  document.getElementById("kpis").innerHTML = kpis.map(k => `
+    <div class="kpi">
+      <div class="label">${k.label}</div>
+      <div class="value ${k.cls}">${k.value}</div>
+      <div class="note">${esc(k.note)}</div>
+    </div>
+  `).join("");
+
+  // Monthly chart
+  document.getElementById("monthPeakHint").textContent =
+    `Peak: ${fmtMonthShort(s.busiestMonth.month)} (${s.busiestMonth.count})`;
+  renderVChart(
+    "monthChart",
+    s.months,
+    s.busiestMonth.count,
+    k => fmtMonthShort(k),
+    (k, v) => `${k}: ${v} commits`
+  );
+
+  // Platforms & Languages
+  const platTotal = s.platforms.reduce((a, b) => a + b[1], 0);
+  renderBarList("platBars", s.platforms, platTotal, label => PLAT_COLORS[label] || "#38bdf8");
+
+  const langTotal = s.languages.reduce((a, b) => a + b[1], 0);
+  renderBarList("langBars", s.languages, langTotal, label => LANG_COLORS[label] || "#a78bfa");
+
+  // Codeforces letters
+  const cfTotal = s.cfLetters.reduce((a, b) => a + b[1], 0);
+  document.getElementById("cfHint").textContent = cfTotal ? `${cfTotal} unique problems` : "none in period";
+  document.getElementById("cfPills").innerHTML = s.cfLetters.length
+    ? s.cfLetters.map(([letter, cnt]) => `
+        <div class="cf-pill">
+          <div class="letter">Div. ${esc(letter)}</div>
+          <div class="cnt">${cnt} solved</div>
+        </div>`).join("")
+    : `<div style="color:var(--muted);font-size:13px;">No Codeforces commits in this period.</div>`;
+
+  // Language Era stacked chart
+  const activeLangs = s.languages.map(l => l[0]).filter(l => LANG_COLORS[l]);
+  const monthKeys = s.months.map(x => x[0]);
+  const eraTotals = monthKeys.map(mk => {
+    const obj = s.monthLang[mk] || {};
+    return Object.values(obj).reduce((a, b) => a + b, 0);
+  });
+  const eraMax = Math.max(...eraTotals, 1);
+
+  document.getElementById("langEraChart").innerHTML = monthKeys.map((mk, idx) => {
+    const obj = s.monthLang[mk] || {};
+    const tot = eraTotals[idx];
+    const hPct = tot > 0 ? Math.max((tot / eraMax) * 100, 4) : 0;
+    const segs = activeLangs.map(lang => {
+      const c = obj[lang] || 0;
+      if (!c) return "";
+      const segPct = (c / tot) * 100;
+      return `<div style="height:${segPct}%;width:100%;background:${LANG_COLORS[lang]};" title="${mk} · ${lang}: ${c}"></div>`;
+    }).join("");
+    const tip = activeLangs.filter(l => obj[l]).map(l => `${l}: ${obj[l]}`).join(", ");
+    return `
+      <div class="vcol" title="${mk} (${tot}) — ${esc(tip || 'no code commits')}">
+        <div class="vbar-wrap">
+          <div class="vnum">${tot > 0 ? tot : ""}</div>
+          <div class="vbar stack" style="height:${hPct}%">${segs}</div>
+        </div>
+        <div class="vlabel">${fmtMonthShort(mk)}</div>
+      </div>`;
+  }).join("");
+
+  document.getElementById("langEraLegend").innerHTML = activeLangs.map(l => `
+    <span class="legend-item"><span class="swatch" style="background:${LANG_COLORS[l]}"></span>${esc(l)}</span>
+  `).join("");
+
+  // Hours
+  document.getElementById("hourPeakHint").textContent =
+    `Peak: ${fmtHour(s.busiestHour.hour)} (${s.busiestHour.count})`;
+  renderVChart(
+    "hourChart",
+    s.hours,
+    s.busiestHour.count,
+    h => String(h).padStart(2, "0"),
+    (h, v) => `${fmtHour(h)}: ${v} commits`
+  );
+
+  // Day of Week
+  document.getElementById("dowPeakHint").textContent =
+    `Peak: ${s.busiestDow.dow} (${s.busiestDow.count})`;
+  renderVChart(
+    "dowChart",
+    s.dows,
+    s.busiestDow.count,
+    d => d,
+    (d, v) => `${d}: ${v} commits`
+  );
+
+  // Weekday vs Weekend
+  const wkTotal = s.weekday + s.weekend || 1;
+  const wkPct = ((s.weekday / wkTotal) * 100).toFixed(1);
+  const wePct = ((s.weekend / wkTotal) * 100).toFixed(1);
+  document.getElementById("wkSplitBar").innerHTML = `
+    <div style="width:${wkPct}%;background:var(--accent-2)"></div>
+    <div style="width:${wePct}%;background:var(--accent-3)"></div>
+  `;
+  document.getElementById("wkSplitMeta").innerHTML = `
+    <span>Weekday: ${s.weekday} (${wkPct}%)</span>
+    <span>Weekend: ${s.weekend} (${wePct}%)</span>
+  `;
+
+  // Time buckets
+  const bucketItems = Object.entries(s.buckets);
+  renderBarList("bucketBars", bucketItems, s.totalCommits, (_, i) => TOPIC_COLORS[i % TOPIC_COLORS.length]);
+
+  // Topics
+  renderBarList("topicBars", s.topics, s.totalCommits, (_, i) => TOPIC_COLORS[i % TOPIC_COLORS.length]);
+
+  // Records
+  const bc = s.biggestCodeCommit;
+  const recItems = [
+    ["Busiest Single Day", `${s.busiestDay.date} (${s.busiestDay.count} commits)`],
+    ["Busiest Month", `${fmtMonthShort(s.busiestMonth.month)} (${s.busiestMonth.count} commits)`],
+    ["Longest Streak", `${s.longestStreak} days (${s.longestStreakRange[0]} → ${s.longestStreakRange[1]})`],
+    ["Current Streak", `${s.currentStreak} day${s.currentStreak === 1 ? "" : "s"} (ending ${s.lastDate})`],
+    ["Longest Break", s.longestBreak > 0 ? `${s.longestBreak} days (${s.longestBreakRange[0]} → ${s.longestBreakRange[1]})` : "None"],
+    ["Biggest Solve Commit", bc ? `+${bc.added} lines · ${bc.subject}` : "—"],
+  ];
+  document.getElementById("recordsList").innerHTML = recItems.map(([k, v]) => `
+    <div class="record-item">
+      <div class="rk">${esc(k)}</div>
+      <div class="rv" title="${esc(v)}">${esc(v)}</div>
+    </div>
+  `).join("");
+
+  // Heatmap
+  renderHeatmap(s, scope);
+
+  // Milestones
+  document.getElementById("milestones").innerHTML = s.milestones.map(ms => `
+    <div class="ms">
+      <div class="ms-num">#${ms.num}</div>
+      <div class="ms-date">${esc(ms.date)}</div>
+      <div class="ms-subj" title="${esc(ms.subject)}">${esc(ms.subject)}</div>
+    </div>
+  `).join("");
+
+  // Top 5 Days
+  document.getElementById("topDays").innerHTML = s.topDays.map((td, idx) => `
+    <div class="record-item">
+      <div class="rk">#${idx + 1} · ${esc(td.date)}</div>
+      <div class="rv" style="color:var(--accent)">${td.count} commits</div>
+    </div>
+  `).join("");
+
+  // Fun facts
+  const lateNight = s.buckets["Prime Grind (21–23)"] + s.buckets["Late Night (00–04)"];
+  const latePct = ((lateNight / s.totalCommits) * 100).toFixed(1);
+  const netLines = s.totalAdded - s.totalDeleted;
+  const facts = [
+    `<strong>${latePct}%</strong> of commits happened between <strong>9 PM and 4 AM</strong>.`,
+    `First Python solve landed in <strong>${m.javaToPythonCutoff}</strong> (Java → Python pivot).`,
+    `Net code growth: <strong>+${fmtNum(netLines)}</strong> lines across the selected window.`,
+    `At least <strong>${m.typoCommits}</strong> charmingly typo'd commit messages (like "Sovle").`,
+  ];
+  document.getElementById("funFacts").innerHTML = facts.map(f => `<div class="fact">${f}</div>`).join("");
+
+  // Footer
+  document.getElementById("footer").textContent =
+    `Generated from local git log on ${m.generatedAt} · 100% vanilla HTML/CSS/JS · Latest: ${m.latestSolve}`;
+}
+
+document.getElementById("tabs").addEventListener("click", e => {
+  const btn = e.target.closest(".tab-btn");
+  if (!btn) return;
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  render(btn.dataset.scope);
+});
+
+render("all");
+</script>
+</body>
+</html>
